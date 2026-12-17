@@ -1,16 +1,17 @@
+
 const mongoose = require('mongoose');
 
 const eventSchema = new mongoose.Schema({
     title: {
         type: String,
-        reuqired: true
+        required: true
     },
     description: {
-        type: String, 
-        reuqired: true
+        type: String,
+        required: true
     },
     date: {
-        type: date, 
+        type: Date,
         required: true
     },
     location: {
@@ -22,12 +23,12 @@ const eventSchema = new mongoose.Schema({
         required: true
     },
     totalSeats: {
-        type: String,
+        type: Number,
         required: true
     },
     availableSeats: {
-        type: String,
-        required: true    
+        type: Number,
+        required: true
     },
     ticketPrice: {
         type: Number,
@@ -40,8 +41,9 @@ const eventSchema = new mongoose.Schema({
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
-        required : true
+        required: true
     }
-}, {timestamps: true});
+}, { timestamps: true });
 
-module.exports = mongoose.model('Event',eventSchema);
+module.exports = mongoose.model('Event', eventSchema);
+
