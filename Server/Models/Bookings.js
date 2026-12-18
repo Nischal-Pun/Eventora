@@ -18,8 +18,8 @@ const bookingSchema = new mongoose.Schema({
     },
     paymentStatus: {
         type: String,
-        enum: ['not paid', 'paid'],
-        default: 'not paid'
+        enum: ['non_paid', 'paid'],
+        default: 'non_paid'
     },
     amount: {
         type: Number,

@@ -1,4 +1,4 @@
-const Booking = require('../Models/bookings');
+const Booking = require('./Models/bookings.js');
 const OTP = require('../Models/OPT');
 const Event = require('../Models/Event');
 const { sendOTPEmail, sendBookingEmail } = require('../Utils/email');
@@ -42,7 +42,7 @@ exports.bookEvent = async (req, res) => {
         userId: req.user._id,
         eventId,
         status: 'pending',
-        paymentStatus: 'not paid',
+        paymentStatus: 'non_paid',
         amount: event.ticketPrice
     });
 
@@ -53,7 +53,7 @@ exports.bookEvent = async (req, res) => {
 
 exports.confirmBooking = async (req, res) => {
     const paymentStatus = req.body.paymentStatus;
-    if(!['paid', 'not paid'].includes(paymentStatus)) {
+    if(!['paid', 'non_paid'].includes(paymentStatus)) {
         return res.status(400).json({error: 'Invalid payment status'});
     }
 
